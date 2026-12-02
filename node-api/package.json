@@ -1,0 +1,13 @@
+{
+  "name": "univalle-node-api",
+  "version": "1.0.0",
+  "description": "API de prueba en Express conectada a PostgreSQL para el entorno de contenedores",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}

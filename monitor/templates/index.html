@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor del SO — Universidad del Valle</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent2: #3fb950;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    header h1 {
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header .sub { color: var(--muted); font-size: .85rem; }
+    .controls { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .controls .updated { color: var(--muted); font-size: .8rem; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .5rem .9rem;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.paused { border-color: var(--yellow); color: var(--yellow); }
+    h2 {
+      font-size: 1.05rem;
+      margin: 1.8rem 0 .9rem;
+      padding-left: .6rem;
+      border-left: 4px solid var(--accent);
+    }
+    .grid { display: grid; gap: 1rem; }
+    .cards-system { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .card .label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+    .card .value { font-size: 1.15rem; font-weight: 600; margin-top: .25rem; word-break: break-word; }
+    .bars { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .bar-head { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: .4rem; }
+    .bar-head .pct { font-family: monospace; color: var(--muted); }
+    .bar-track { height: 10px; background: #0b0f14; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width .4s ease, background .4s ease; }
+    .bar-sub { color: var(--muted); font-size: .75rem; margin-top: .35rem; }
+    .cores { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    .core {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .7rem;
+      text-align: center;
+    }
+    .core .name { color: var(--muted); font-size: .7rem; }
+    .core .pct { font-size: 1.05rem; font-weight: 600; margin: .2rem 0 .4rem; }
+    .mini-track { height: 6px; background: #0b0f14; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0; background: var(--green); transition: width .4s ease, background .4s ease; }
+    .net { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    thead th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: .6rem .7rem;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td { padding: .55rem .7rem; border-bottom: 1px solid #21262d; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #1c2128; }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .mono { font-family: monospace; }
+    footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 2.5rem; }
+    .error { color: var(--red); font-size: .85rem; margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Monitor de Recursos del SO</h1>
+        <div class="sub">Universidad del Valle — Sede Tuluá · Entorno Docker</div>
+      </div>
+      <div class="controls">
+        <span class="updated" id="updated">Esperando datos…</span>
+        <button id="toggle" type="button">Pausar</button>
+      </div>
+    </header>
+
+    <h2>Información del sistema</h2>
+    <div class="grid cards-system">
+      <div class="card"><div class="label">Sistema operativo</div><div class="value" id="sys-os">—</div></div>
+      <div class="card"><div class="label">Kernel</div><div class="value" id="sys-kernel">—</div></div>
+      <div class="card"><div class="label">Arquitectura</div><div class="value" id="sys-arch">—</div></div>
+      <div class="card"><div class="label">Hostname</div><div class="value" id="sys-host">—</div></div>
+      <div class="card"><div class="label">Uptime</div><div class="value" id="sys-uptime">—</div></div>
+      <div class="card"><div class="label">Load average (1m / 5m / 15m)</div><div class="value" id="sys-load">—</div></div>
+    </div>
+
+    <h2>Uso de recursos</h2>
+    <div class="grid bars">
+      <div class="card">
+        <div class="bar-head"><span>CPU total</span><span class="pct" id="cpu-pct">—</span></div>
+        <div class="bar-track"><div class="bar-fill" id="cpu-bar"></div></div>
+        <div class="bar-sub" id="cpu-sub">—</div>
+      </div>
+      <div class="card">
+        <div class="bar-head"><span>Memoria RAM</span><span class="pct" id="mem-pct">—</span></div>
+        <div class="bar-track"><div class="bar-fill" id="mem-bar"></div></div>
+        <div class="bar-sub" id="mem-sub">—</div>
+      </div>
+      <div class="card">
+        <div class="bar-head"><span>Swap</span><span class="pct" id="swap-pct">—</span></div>
+        <div class="bar-track"><div class="bar-fill" id="swap-bar"></div></div>
+        <div class="bar-sub" id="swap-sub">—</div>
+      </div>
+      <div class="card">
+        <div class="bar-head"><span>Disco (/)</span><span class="pct" id="disk-pct">—</span></div>
+        <div class="bar-track"><div class="bar-fill" id="disk-bar"></div></div>
+        <div class="bar-sub" id="disk-sub">—</div>
+      </div>
+    </div>
+
+    <h2>Uso por núcleo de CPU</h2>
+    <div class="grid cores" id="cores"></div>
+
+    <h2>Tráfico de red acumulado</h2>
+    <div class="grid net">
+      <div class="card"><div class="label">Enviados</div><div class="value" id="net-sent">—</div></div>
+      <div class="card"><div class="label">Recibidos</div><div class="value" id="net-recv">—</div></div>
+    </div>
+
+    <h2>Procesos principales</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>PID</th><th>Nombre</th><th>Estado</th><th>CPU %</th><th>Memoria %</th></tr>
+        </thead>
+        <tbody id="processes">
+          <tr><td colspan="5" style="color: var(--muted);">Sin datos…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="error" id="error"></div>
+
+    <footer>Proyecto académico — Sistemas Operativos · 2026</footer>
+  </div>
+
+  <script>
+    const REFRESH_MS = 2000;
+    let paused = false;
+    let timerId = null;
+
+    function colorForPercent(value) {
+      if (value < 60) {
+        return '#3fb950';
+      }
+      if (value <= 85) {
+        return '#d29922';
+      }
+      return '#f85149';
+    }
+
+    function formatUptime(totalSeconds) {
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = Math.floor(totalSeconds % 60);
+      return days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+    }
+
+    function setBar(barId, pctId, subId, percent, subText) {
+      const value = Number(percent) || 0;
+      const bar = document.getElementById(barId);
+      const pct = document.getElementById(pctId);
+      const sub = document.getElementById(subId);
+      bar.style.width = Math.min(value, 100) + '%';
+      bar.style.background = colorForPercent(value);
+      pct.textContent = value.toFixed(1) + ' %';
+      if (subText !== null) {
+        sub.textContent = subText;
+      }
+    }
+
+    function renderSystem(system) {
+      document.getElementById('sys-os').textContent = system.os + ' ' + system.release;
+      document.getElementById('sys-kernel').textContent = system.release;
+      document.getElementById('sys-arch').textContent = system.architecture;
+      document.getElementById('sys-host').textContent = system.hostname;
+      document.getElementById('sys-uptime').textContent = formatUptime(system.uptime_seconds);
+      document.getElementById('sys-load').textContent =
+        system.load_avg['1m'] + ' / ' + system.load_avg['5m'] + ' / ' + system.load_avg['15m'];
+    }
+
+    function renderCores(perCore) {
+      const container = document.getElementById('cores');
+      container.innerHTML = '';
+      perCore.forEach(function (value, index) {
+        const core = document.createElement('div');
+        core.className = 'core';
+
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = 'CPU ' + index;
+
+        const pct = document.createElement('div');
+        pct.className = 'pct';
+        pct.textContent = Number(value).toFixed(1) + '%';
+
+        const track = document.createElement('div');
+        track.className = 'mini-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'mini-fill';
+        fill.style.width = Math.min(Number(value), 100) + '%';
+        fill.style.background = colorForPercent(Number(value));
+
+        track.appendChild(fill);
+        core.appendChild(name);
+        core.appendChild(pct);
+        core.appendChild(track);
+        container.appendChild(core);
+      });
+    }
+
+    function renderProcesses(processes) {
+      const body = document.getElementById('processes');
+      body.innerHTML = '';
+
+      if (processes.length === 0) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 5;
+        cell.style.color = '#8b949e';
+        cell.textContent = 'Sin procesos disponibles…';
+        row.appendChild(cell);
+        body.appendChild(row);
+        return;
+      }
+
+      processes.forEach(function (proc) {
+        const row = document.createElement('tr');
+
+        const pid = document.createElement('td');
+        pid.className = 'mono';
+        pid.textContent = proc.pid;
+
+        const name = document.createElement('td');
+        name.textContent = proc.name;
+
+        const status = document.createElement('td');
+        status.textContent = proc.status;
+
+        const cpu = document.createElement('td');
+        cpu.className = 'mono';
+        cpu.textContent = Number(proc.cpu_percent || 0).toFixed(1);
+
+        const mem = document.createElement('td');
+        mem.className = 'mono';
+        mem.textContent = Number(proc.memory_percent || 0).toFixed(1);
+
+        row.appendChild(pid);
+        row.appendChild(name);
+        row.appendChild(status);
+        row.appendChild(cpu);
+        row.appendChild(mem);
+        body.appendChild(row);
+      });
+    }
+
+    function render(data) {
+      renderSystem(data.system);
+
+      setBar('cpu-bar', 'cpu-pct', 'cpu-sub', data.cpu.percent_total,
+        data.cpu.logical_cores + ' lógicos / ' + data.cpu.physical_cores + ' físicos');
+      setBar('mem-bar', 'mem-pct', 'mem-sub', data.memory.percent,
+        data.memory.used_gb + ' GB usados de ' + data.memory.total_gb + ' GB');
+      setBar('swap-bar', 'swap-pct', 'swap-sub', data.swap.percent,
+        data.swap.used_gb + ' GB usados de ' + data.swap.total_gb + ' GB');
+      setBar('disk-bar', 'disk-pct', 'disk-sub', data.disk.percent,
+        data.disk.used_gb + ' GB usados de ' + data.disk.total_gb + ' GB');
+
+      renderCores(data.cpu.per_core);
+      renderProcesses(data.processes);
+
+      document.getElementById('net-sent').textContent = data.network.bytes_sent_mb + ' MB';
+      document.getElementById('net-recv').textContent = data.network.bytes_recv_mb + ' MB';
+    }
+
+    async function fetchMetrics() {
+      try {
+        const response = await fetch('/api/metrics');
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        const data = await response.json();
+        render(data);
+        document.getElementById('error').textContent = '';
+        document.getElementById('updated').textContent =
+          'Actualizado: ' + new Date().toLocaleTimeString();
+      } catch (error) {
+        document.getElementById('error').textContent =
+          'Error al obtener métricas: ' + error.message;
+      }
+    }
+
+    function startTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+      }
+      timerId = setInterval(fetchMetrics, REFRESH_MS);
+    }
+
+    document.getElementById('toggle').addEventListener('click', function () {
+      paused = !paused;
+      const button = document.getElementById('toggle');
+      if (paused) {
+        clearInterval(timerId);
+        timerId = null;
+        button.textContent = 'Reanudar';
+        button.classList.add('paused');
+      } else {
+        startTimer();
+        button.textContent = 'Pausar';
+        button.classList.remove('paused');
+        fetchMetrics();
+      }
+    });
+
+    fetchMetrics();
+    startTimer();
+  </script>
+</body>
+</html>

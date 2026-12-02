@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entorno de Desarrollo en Contenedores — Universidad del Valle</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent2: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: .5rem;
+    }
+    header p { color: var(--muted); }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      padding-left: .6rem;
+      border-left: 4px solid var(--accent);
+    }
+    .desc { color: var(--muted); margin-bottom: 1rem; }
+    .integrante {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .integrante .nombre { font-weight: 600; }
+    .integrante .rol { color: var(--muted); font-size: .9rem; }
+    .integrante .codigo { color: var(--accent); font-family: monospace; font-size: .8rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card .icon { font-size: 1.4rem; margin-bottom: .4rem; }
+    .card .titulo { font-weight: 600; }
+    .card .puerto { color: var(--accent); font-family: monospace; font-size: .85rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Universidad del Valle — Sede Tuluá</h1>
+      <p>Ingeniería de Sistemas · Sistemas Operativos</p>
+    </header>
+
+    <section>
+      <h2>Entorno de Desarrollo en Contenedores</h2>
+      <p class="desc">
+        Entorno controlado basado en contenedores Docker sobre Fedora Linux,
+        orquestado con Docker Engine y Docker Compose. Integra servidor web,
+        base de datos PostgreSQL, administración con pgAdmin 4, Jupyter Lab
+        y monitoreo de recursos del sistema operativo.
+      </p>
+    </section>
+
+    <section>
+      <h2>Integrantes del grupo</h2>
+      <div class="integrante">
+        <div class="avatar">JH</div>
+        <div>
+          <div class="nombre">Juan Esteban Herrera Jaramillo</div>
+          <div class="codigo">Código: 2569084</div>
+          <div class="rol">Infraestructura Docker y Backend</div>
+        </div>
+      </div>
+      <div class="integrante">
+        <div class="avatar">JB</div>
+        <div>
+          <div class="nombre">Juan Camilo Bolaños Riascos</div>
+          <div class="codigo">Código: 2569260</div>
+          <div class="rol">Integrante del grupo</div>
+        </div>
+      </div>
+      <div class="integrante">
+        <div class="avatar">MM</div>
+        <div>
+          <div class="nombre">Miguel Ángel Marín Romero</div>
+          <div class="codigo">Código: 2477008</div>
+          <div class="rol">Integrante del grupo</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Servicios del entorno</h2>
+      <div class="cards">
+        <a class="card" href="http://localhost:5050" target="_blank" rel="noopener">
+          <div class="icon">🗄️</div>
+          <div class="titulo">pgAdmin 4</div>
+          <div class="puerto">:5050</div>
+        </a>
+        <a class="card" href="http://localhost:3000" target="_blank" rel="noopener">
+          <div class="icon">⚙️</div>
+          <div class="titulo">API Node.js</div>
+          <div class="puerto">:3000</div>
+        </a>
+        <a class="card" href="http://localhost:8888" target="_blank" rel="noopener">
+          <div class="icon">📓</div>
+          <div class="titulo">Jupyter Lab</div>
+          <div class="puerto">:8888</div>
+        </a>
+        <a class="card" href="http://localhost:8000" target="_blank" rel="noopener">
+          <div class="icon">📊</div>
+          <div class="titulo">Monitor del SO</div>
+          <div class="puerto">:8000</div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Proyecto académico — Entorno de desarrollo con contenedores · 2026
+    </footer>
+  </div>
+</body>
+</html>
