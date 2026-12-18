@@ -7,6 +7,8 @@ usando QSplitters arrastrables para adaptarse a cualquier resolución en Hyprlan
 
 from __future__ import annotations
 
+import sys
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
@@ -34,16 +36,17 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.config = config
         self.setWindowTitle("Univalle StressLab — Consola Centralizada (Qt6 MVC)")
-        # Flag Dialog + controles completos: Hyprland la abre automáticamente en modo flotante
-        # sin forzar el modo mosaico que comprime los paneles.
-        self.setWindowFlags(
-            Qt.WindowType.Dialog
-            | Qt.WindowType.WindowTitleHint
-            | Qt.WindowType.WindowSystemMenuHint
-            | Qt.WindowType.WindowMinimizeButtonHint
-            | Qt.WindowType.WindowMaximizeButtonHint
-            | Qt.WindowType.WindowCloseButtonHint
-        )
+        # En Linux usa Dialog con controles completos para abrir flotante en Hyprland sin mosaico;
+        # en Windows usa ventana estándar con icono nativo en barra de tareas.
+        if sys.platform.startswith("linux"):
+            self.setWindowFlags(
+                Qt.WindowType.Dialog
+                | Qt.WindowType.WindowTitleHint
+                | Qt.WindowType.WindowSystemMenuHint
+                | Qt.WindowType.WindowMinimizeButtonHint
+                | Qt.WindowType.WindowMaximizeButtonHint
+                | Qt.WindowType.WindowCloseButtonHint
+            )
         self.resize(1400, 840)
         self.setMinimumSize(1060, 620)
         self.setStyleSheet(APP_STYLESHEET)

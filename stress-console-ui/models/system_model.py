@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -60,7 +61,7 @@ class SystemModel:
         sw = psutil.swap_memory()
         try:
             l1, l5, l15 = os.getloadavg()
-        except OSError:
+        except (OSError, AttributeError):
             l1, l5, l15 = 0.0, 0.0, 0.0
 
         procs: list[ProcessStat] = []
@@ -100,15 +101,18 @@ class SystemModel:
 
     @staticmethod
     def detect_htop_terminal() -> tuple[str, list[str]] | None:
-        if not shutil.which("htop"):
+        if sys.platform == "win32" or not shutil.which("htop"):
             return None
         candidates: list[tuple[str, list[str]]] = [
             ("kitty", ["kitty", "--title", "Univalle StressLab — htop", "-e", "htop"]),
             ("alacritty", ["alacritty", "-t", "Univalle StressLab — htop", "-e", "htop"]),
             ("foot", ["foot", "--title=Univalle StressLab — htop", "htop"]),
             ("gnome-terminal", ["gnome-terminal", "--title=Univalle StressLab — htop", "--", "htop"]),
+            ("xfce4-terminal", ["xfce4-terminal", "--title=Univalle StressLab — htop", "-e", "htop"]),
+            ("mate-terminal", ["mate-terminal", "--title=Univalle StressLab — htop", "-e", "htop"]),
             ("ptyxis", ["ptyxis", "--", "htop"]),
             ("konsole", ["konsole", "-e", "htop"]),
+            ("x-terminal-emulator", ["x-terminal-emulator", "-e", "htop"]),
         ]
         for binary, cmd in candidates:
             if shutil.which(binary):

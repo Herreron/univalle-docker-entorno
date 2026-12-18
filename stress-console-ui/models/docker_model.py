@@ -10,7 +10,10 @@ import os
 import shlex
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
+
+IS_WINDOWS = sys.platform == "win32"
 
 
 @dataclass(frozen=True)
@@ -46,7 +49,7 @@ class DockerModel:
         except Exception:
             pass
 
-        if shutil.which("sg"):
+        if not IS_WINDOWS and shutil.which("sg"):
             try:
                 res = subprocess.run(
                     ["sg", "docker", "-c", "docker info"],
@@ -72,6 +75,8 @@ class DockerModel:
         return ["docker", *docker_args], pretty
 
     def build_shell_cmd(self, raw_cmd: str) -> list[str]:
+        if IS_WINDOWS:
+            return ["cmd", "/c", raw_cmd]
         stripped = raw_cmd.lstrip()
         if self.mode == "sg_docker" and not stripped.startswith(("sudo ", "pkexec ", "sg ")):
             return ["sg", "docker", "-c", raw_cmd]

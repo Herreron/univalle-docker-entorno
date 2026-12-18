@@ -6,7 +6,9 @@ Coordina interacciones entre Modelos (SO, Docker, API REST, Escenas) y Vistas Qt
 from __future__ import annotations
 
 import shlex
+import shutil
 import subprocess
+import sys
 from datetime import datetime
 from typing import Any
 
@@ -97,6 +99,13 @@ class AppController(QObject):
             f"[{self._now()}] Docker: {mode_map.get(self.docker_model.mode, self.docker_model.mode)} · StressLab API en :{self.config.stress_port}",
             color,
         )
+        if sys.platform.startswith("linux"):
+            missing = [t for t in ("htop", "vmstat", "iostat") if not shutil.which(t)]
+            if missing:
+                self.window.terminal.append_line(
+                    f"[Aviso] Faltan utilidades de monitoreo ({', '.join(missing)}). Instálalas con: sudo apt install -y htop sysstat procps  (Mint/Ubuntu) o sudo dnf install -y htop sysstat procps-ng (Fedora)",
+                    ACCENT_AMBER,
+                )
 
     def _update_docker_header(self, container_count: int | None) -> None:
         ok = self.docker_model.mode != "unavailable"
@@ -201,6 +210,12 @@ class AppController(QObject):
 
     def on_capture_scene(self, samples: int) -> None:
         scene = SCENES[self.current_scene_idx]
+        if sys.platform == "win32":
+            self.window.terminal.append_line(
+                "[Aviso Windows] La captura automática de vmstat/iostat (capturar_escenario.sh) requiere Linux o WSL2. En Windows puedes usar los controles de StressLab, JupyterLab, pg_diagnostics.sql y el Monitor en vivo normalmente.",
+                ACCENT_AMBER,
+            )
+            return
         if not self.config.capture_script.is_file():
             self.window.terminal.append_line(
                 f"[Error] No se encontró {self.config.capture_script}",
@@ -300,7 +315,7 @@ class AppController(QObject):
         if clipboard:
             clipboard.setText(str(pid))
         scene = SCENES[self.current_scene_idx]
-        if scene.code == "05_optimizacion":
+        if scene.code == "05_optimizacion" and sys.platform.startswith("linux"):
             self.window.terminal.cmd_input.setText(f"pkexec renice -n 10 -p {pid}")
             self.window.terminal.cmd_input.setFocus()
             self.window.terminal.append_line(
