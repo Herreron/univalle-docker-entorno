@@ -1,5 +1,10 @@
 .env
+.vscode/
 node_modules/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+docker-compose.yml.bak
+*.txt
+!docs/evidencias/**/*.txt
+!requirements.txt

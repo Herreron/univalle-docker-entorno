@@ -6,7 +6,8 @@ RUN groupadd --gid 1000 jupyter \
 WORKDIR /workspace/notebooks
 
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir -r /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    && pip install --no-cache-dir torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 
 RUN chown -R jupyter:jupyter /workspace
 

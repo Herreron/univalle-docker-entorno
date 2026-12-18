@@ -1,3 +1,6 @@
 jupyterlab
 requests
 psycopg2-binary
+psutil
+matplotlib
+numpy

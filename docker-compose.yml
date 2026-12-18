@@ -100,6 +100,26 @@ services:
     networks:
       - lab_net
 
+  stress-app:
+    build: ./stress-app
+    container_name: univalle_stress_app
+    restart: unless-stopped
+    ports:
+      - "${STRESS_PORT:-3001}:3000"
+    environment:
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - lab_net
+
 networks:
   lab_net:
     driver: bridge

@@ -1,0 +1,21 @@
+=== Diagnóstico PostgreSQL — 2026-12-17 16:29:47 -05 ===
+ state  | count 
+--------+-------
+        |     5
+ active |     1
+(2 rows)
+
+ pid  | duration | state  | wait_event_type | wait_event |           query_snippet            
+------+----------+--------+-----------------+------------+------------------------------------
+ 1401 | 00:00:00 | active |                 |            | SELECT                            +
+      |          |        |                 |            |   pid,                            +
+      |          |        |                 |            |   now() - query_start AS duration,+
+      |          |        |                 |            |   state,                          +
+      |          |        |                 |            |   wait_event_type,                +
+      |          |        |                 |            |   w
+(1 row)
+
+ pid | locktype | relation | mode | granted 
+-----+----------+----------+------+---------
+(0 rows)
+
