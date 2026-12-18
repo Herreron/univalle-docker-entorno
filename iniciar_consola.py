@@ -23,7 +23,7 @@ IS_WINDOWS = sys.platform == "win32"
 IS_LINUX = sys.platform.startswith("linux")
 
 REPO_ROOT = Path(__file__).resolve().parent
-UI_DIR = REPO_ROOT / "stress-console-ui"
+UI_DIR = REPO_ROOT / "services" / "stress-console-ui"
 VENV_DIR = UI_DIR / ".venv"
 VENV_PYTHON = (
     VENV_DIR / "Scripts" / "python.exe" if IS_WINDOWS else VENV_DIR / "bin" / "python"
@@ -113,7 +113,7 @@ def venv_has_dependencies(python_exe: Path) -> bool:
 
 
 def ensure_virtualenv() -> Path:
-    """Crea stress-console-ui/.venv e instala dependencias si falta alguna librería."""
+    """Crea services/stress-console-ui/.venv e instala dependencias si falta alguna librería."""
     if not VENV_PYTHON.is_file():
         print(f"[Univalle StressLab] Creando entorno virtual en {VENV_DIR} ...")
         try:

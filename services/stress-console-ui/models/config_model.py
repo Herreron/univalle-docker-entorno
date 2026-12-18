@@ -46,7 +46,7 @@ class AppConfig:
     @classmethod
     def load(cls) -> "AppConfig":
         ui_dir = Path(__file__).resolve().parent.parent
-        repo_root = ui_dir.parent
+        repo_root = ui_dir.parent.parent
         env_file = repo_root / ".env"
         env = _parse_dotenv_readonly(env_file)
 

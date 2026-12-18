@@ -93,29 +93,33 @@ Aplicación de escritorio en **Python + PySide6 (Qt6 + QtWebEngine)** estructura
 
 ```text
 univalle-docker-entorno/
-├── iniciar_consola.py            # Lanzador directo .py de la consola Qt6 MVC
+├── .vscode/                      # Configuración local del editor (ignorada en Git)
+├── docs/                         # Documentación, capturas y evidencias E5
+│   ├── GUIA_TECNICA.md
+│   ├── GUIA_EXPOSICION_Y_OPERACION.pdf
+│   ├── capturas/
+│   └── evidencias/               # Evidencias E5 por escenario (01_baseline .. 06_recuperacion)
+├── infra/                        # Configuración de servicios base / infraestructura
+│   ├── nginx/                    # Portal web (:8080)
+│   ├── postgres-init/            # Inicialización de tabla integrantes
+│   └── monitor/                  # Monitor web Flask (:8000)
+├── services/                     # Aplicaciones y microservicios propios
+│   ├── node-api/                 # API Express (:3000)
+│   ├── stress-app/               # Actividad 1: App Next.js 14 + TS + pg (:3001)
+│   ├── stress-console-ui/        # Consola de escritorio Qt6 en arquitectura MVC
+│   │   ├── main.py
+│   │   ├── models/
+│   │   ├── views/
+│   │   └── controllers/
+│   └── jupyter/                  # Actividad 2: JupyterLab + PyTorch CPU (:8888)
+├── scripts/                      # Scripts de automatización y diagnóstico
+│   ├── capturar_escenario.sh
+│   └── pg_diagnostics.sql
+├── iniciar_consola.py            # Lanzador directo multiplataforma de la consola Qt6 MVC
 ├── docker-compose.yml            # Orquestación de los 7 servicios
 ├── .env.example                  # Plantilla de variables (sin secretos)
 ├── .gitignore                    # Protege .env y temporales; permite evidencias .txt
-├── README.md                     # Este documento
-├── stress-app/                   # Actividad 1: App Next.js 14 + TS + pg (:3001)
-├── jupyter/                      # Actividad 2: JupyterLab + PyTorch CPU (:8888)
-├── stress-console-ui/            # Consola de escritorio Qt6 en arquitectura MVC
-│   ├── main.py
-│   ├── models/                   # Configuración, escenas, SO (psutil), Docker, API REST
-│   ├── views/                    # Interfaz Qt6 oscura, pestañas WebEngine, terminal y monitor
-│   └── controllers/              # Hilos QThread paralelos y orquestador MVC
-├── scripts/
-│   ├── capturar_escenario.sh     # Recolector automatizado E5 (vmstat, iostat, docker stats, psql)
-│   └── pg_diagnostics.sql        # Consultas oficiales sobre pg_stat_activity y pg_locks
-├── docs/
-│   ├── GUIA_TECNICA.md
-│   ├── capturas/
-│   └── evidencias/               # Evidencias E5 por escenario (01_baseline .. 06_recuperacion)
-├── postgres-init/                # Inicialización de tabla integrantes
-├── nginx/                        # Portal web (:8080)
-├── node-api/                     # API Express (:3000)
-└── monitor/                      # Monitor web Flask (:8000)
+└── README.md                     # Este documento
 ```
 
 ---

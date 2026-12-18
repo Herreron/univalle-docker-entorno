@@ -11,7 +11,7 @@ services:
       - "${PG_HOST_PORT}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./postgres-init:/docker-entrypoint-initdb.d:ro,Z
+      - ./infra/postgres-init:/docker-entrypoint-initdb.d:ro,Z
     networks:
       - lab_net
     healthcheck:
@@ -39,7 +39,7 @@ services:
         condition: service_healthy
 
   nginx:
-    build: ./nginx
+    build: ./infra/nginx
     container_name: univalle_nginx
     restart: unless-stopped
     ports:
@@ -48,7 +48,7 @@ services:
       - lab_net
 
   node-api:
-    build: ./node-api
+    build: ./services/node-api
     container_name: univalle_node_api
     restart: unless-stopped
     ports:
@@ -67,7 +67,7 @@ services:
       - lab_net
 
   jupyter:
-    build: ./jupyter
+    build: ./services/jupyter
     container_name: univalle_jupyter
     restart: unless-stopped
     ports:
@@ -80,7 +80,7 @@ services:
       DB_USER: ${POSTGRES_USER}
       DB_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      - ./jupyter/notebooks:/workspace/notebooks:Z
+      - ./services/jupyter/notebooks:/workspace/notebooks:Z
     depends_on:
       postgres:
         condition: service_healthy
@@ -90,7 +90,7 @@ services:
       - lab_net
 
   monitor:
-    build: ./monitor
+    build: ./infra/monitor
     container_name: univalle_monitor
     restart: unless-stopped
     ports:
@@ -101,7 +101,7 @@ services:
       - lab_net
 
   stress-app:
-    build: ./stress-app
+    build: ./services/stress-app
     container_name: univalle_stress_app
     restart: unless-stopped
     ports:
