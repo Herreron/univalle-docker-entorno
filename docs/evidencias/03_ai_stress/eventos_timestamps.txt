@@ -1,0 +1,1 @@
+[2026-12-18 17:39:49] [03_ai_stress] Entrenamiento PyTorch CNN (285M params, IMG_SIZE=2500) en univalle_jupyter | CPU=66% RAM=72.9% PG_active=1/1 LockWaits=0 Ungranted=0 Orders=2000 AvgLat=561.21ms

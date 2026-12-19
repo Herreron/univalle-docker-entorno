@@ -1,0 +1,1 @@
+[2026-12-18 17:43:12] [05_optimizacion] Optimización aplicada: univalle_jupyter limitado a 1.5 CPUs / 4GB RAM y renice +10 (PID 161351) | CPU=100% RAM=67.4% PG_active=20/33 LockWaits=5 Ungranted=5 Orders=155240 AvgLat=550.24ms

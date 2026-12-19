@@ -1,0 +1,50 @@
+=== Muestra 1/5 — 2026-12-18 19:01:12 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      143.11%   2.011GiB / 8GiB       25.14%    20.2kB / 126B     2.12GB / 1.89GB
+univalle_postgres     276.00%   108.7MiB / 15.33GiB   0.69%     21.6MB / 4.47MB   6.77MB / 102MB
+univalle_stress_app   95.01%    82.07MiB / 15.33GiB   0.52%     8.04MB / 51.2MB   57.3MB / 13.7MB
+univalle_pgadmin      0.03%     20.9MiB / 15.33GiB    0.13%     120kB / 126B      88.4MB / 387MB
+univalle_node_api     0.00%     10.72MiB / 15.33GiB   0.07%     120kB / 126B      50.2MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     439kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     151kB / 22.1kB    8.29MB / 1.86MB
+
+=== Muestra 2/5 — 2026-12-18 19:01:20 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      269.51%   3.244GiB / 8GiB       40.55%    20.2kB / 126B     2.12GB / 1.89GB
+univalle_postgres     339.21%   104.9MiB / 15.33GiB   0.67%     21.9MB / 4.53MB   6.77MB / 103MB
+univalle_stress_app   100.76%   90.54MiB / 15.33GiB   0.58%     8.11MB / 51.4MB   57.3MB / 13.7MB
+univalle_pgadmin      0.04%     20.9MiB / 15.33GiB    0.13%     120kB / 126B      88.4MB / 387MB
+univalle_node_api     0.00%     10.72MiB / 15.33GiB   0.07%     120kB / 126B      50.2MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     439kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     151kB / 22.1kB    8.29MB / 1.86MB
+
+=== Muestra 3/5 — 2026-12-18 19:01:27 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      234.27%   3.34GiB / 8GiB        41.75%    20.2kB / 126B     2.12GB / 1.89GB
+univalle_postgres     422.37%   105.9MiB / 15.33GiB   0.67%     22.2MB / 4.6MB    6.77MB / 105MB
+univalle_stress_app   90.55%    104.5MiB / 15.33GiB   0.67%     8.17MB / 51.7MB   57.3MB / 13.7MB
+univalle_pgadmin      0.04%     20.9MiB / 15.33GiB    0.13%     120kB / 126B      88.4MB / 387MB
+univalle_node_api     0.00%     10.72MiB / 15.33GiB   0.07%     120kB / 126B      50.2MB / 9.27MB
+univalle_monitor      0.02%     13MiB / 15.33GiB      0.08%     439kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     151kB / 22.1kB    8.29MB / 1.86MB
+
+=== Muestra 4/5 — 2026-12-18 19:01:35 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      229.29%   3.548GiB / 8GiB       44.35%    20.2kB / 126B     2.12GB / 1.89GB
+univalle_postgres     425.30%   102.8MiB / 15.33GiB   0.65%     22.5MB / 4.67MB   6.77MB / 106MB
+univalle_stress_app   94.50%    121.9MiB / 15.33GiB   0.78%     8.23MB / 52MB     57.3MB / 13.7MB
+univalle_pgadmin      0.03%     21.15MiB / 15.33GiB   0.13%     120kB / 126B      88.4MB / 387MB
+univalle_node_api     0.00%     10.72MiB / 15.33GiB   0.07%     120kB / 126B      50.2MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     439kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     151kB / 22.1kB    8.29MB / 1.86MB
+
+=== Muestra 5/5 — 2026-12-18 19:01:42 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      239.75%   3.503GiB / 8GiB       43.78%    20.2kB / 126B     2.12GB / 1.89GB
+univalle_postgres     401.81%   105.8MiB / 15.33GiB   0.67%     22.8MB / 4.74MB   6.77MB / 108MB
+univalle_stress_app   97.42%    146.5MiB / 15.33GiB   0.93%     8.32MB / 52.4MB   57.3MB / 13.7MB
+univalle_pgadmin      0.04%     20.9MiB / 15.33GiB    0.13%     120kB / 126B      88.4MB / 387MB
+univalle_node_api     0.00%     10.72MiB / 15.33GiB   0.07%     120kB / 126B      50.2MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     439kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     151kB / 22.1kB    8.29MB / 1.86MB
+

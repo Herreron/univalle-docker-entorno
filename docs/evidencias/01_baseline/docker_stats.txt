@@ -1,50 +1,50 @@
-=== Muestra 1/5 — 2026-12-17 16:29:47 -05 ===
-NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
-univalle_stress_app   0.00%     37.98MiB / 15.33GiB   0.24%     287kB / 4.32MB   41kB / 0B
-univalle_jupyter      0.00%     70.4MiB / 15.33GiB    0.45%     72.6kB / 126B    4.41MB / 0B
-univalle_pgadmin      0.03%     266.6MiB / 15.33GiB   1.70%     72.6kB / 126B    68MB / 155MB
-univalle_node_api     0.00%     30.48MiB / 15.33GiB   0.19%     72.7kB / 126B    50.1MB / 0B
-univalle_postgres     1.25%     44.87MiB / 15.33GiB   0.29%     4.22MB / 215kB   25.6MB / 133MB
-univalle_monitor      0.01%     25.38MiB / 15.33GiB   0.16%     94.7kB / 126B    18.4MB / 0B
-univalle_nginx        0.00%     7.57MiB / 15.33GiB    0.05%     95.2kB / 126B    7.26MB / 0B
+=== Muestra 1/5 — 2026-12-18 17:37:01 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      0.00%     68.48MiB / 8GiB       0.84%     18.5kB / 126B     23.2MB / 0B
+univalle_postgres     0.00%     24.3MiB / 15.33GiB    0.15%     21.5kB / 2.98kB   6.34MB / 967kB
+univalle_stress_app   0.00%     36MiB / 15.33GiB      0.23%     3.55MB / 29.5MB   45MB / 13.7MB
+univalle_pgadmin      0.04%     19.88MiB / 15.33GiB   0.13%     119kB / 126B      82.3MB / 387MB
+univalle_node_api     0.00%     10.63MiB / 15.33GiB   0.07%     119kB / 126B      50.1MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     438kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     150kB / 22.1kB    8.29MB / 1.86MB
 
-=== Muestra 2/5 — 2026-12-17 16:29:55 -05 ===
-NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
-univalle_stress_app   0.00%     37.98MiB / 15.33GiB   0.24%     287kB / 4.32MB   41kB / 0B
-univalle_jupyter      0.00%     70.4MiB / 15.33GiB    0.45%     72.6kB / 126B    4.41MB / 0B
-univalle_pgadmin      0.03%     266.6MiB / 15.33GiB   1.70%     72.6kB / 126B    68MB / 155MB
-univalle_node_api     0.00%     30.48MiB / 15.33GiB   0.19%     72.7kB / 126B    50.1MB / 0B
-univalle_postgres     0.00%     44.61MiB / 15.33GiB   0.28%     4.22MB / 215kB   25.6MB / 133MB
-univalle_monitor      0.01%     25.38MiB / 15.33GiB   0.16%     94.7kB / 126B    18.4MB / 0B
-univalle_nginx        0.00%     7.57MiB / 15.33GiB    0.05%     95.2kB / 126B    7.26MB / 0B
+=== Muestra 2/5 — 2026-12-18 17:37:08 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      0.00%     68.48MiB / 8GiB       0.84%     18.5kB / 126B     23.2MB / 0B
+univalle_postgres     0.01%     24MiB / 15.33GiB      0.15%     21.5kB / 2.98kB   6.34MB / 1.19MB
+univalle_stress_app   0.00%     36MiB / 15.33GiB      0.23%     3.55MB / 29.5MB   45MB / 13.7MB
+univalle_pgadmin      0.03%     20.61MiB / 15.33GiB   0.13%     119kB / 126B      82.3MB / 387MB
+univalle_node_api     0.00%     10.63MiB / 15.33GiB   0.07%     119kB / 126B      50.1MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     438kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     150kB / 22.1kB    8.29MB / 1.86MB
 
-=== Muestra 3/5 — 2026-12-17 16:30:02 -05 ===
-NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
-univalle_stress_app   0.00%     37.98MiB / 15.33GiB   0.24%     287kB / 4.32MB   41kB / 0B
-univalle_jupyter      0.00%     70.4MiB / 15.33GiB    0.45%     72.6kB / 126B    4.41MB / 0B
-univalle_pgadmin      0.03%     266.6MiB / 15.33GiB   1.70%     72.6kB / 126B    68MB / 155MB
-univalle_node_api     0.00%     30.48MiB / 15.33GiB   0.19%     72.7kB / 126B    50.1MB / 0B
-univalle_postgres     0.00%     44.62MiB / 15.33GiB   0.28%     4.22MB / 215kB   25.6MB / 133MB
-univalle_monitor      0.01%     25.38MiB / 15.33GiB   0.16%     94.7kB / 126B    18.4MB / 0B
-univalle_nginx        0.00%     7.57MiB / 15.33GiB    0.05%     95.2kB / 126B    7.26MB / 0B
+=== Muestra 3/5 — 2026-12-18 17:37:16 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      0.00%     68.48MiB / 8GiB       0.84%     18.5kB / 126B     23.2MB / 0B
+univalle_postgres     0.01%     24.09MiB / 15.33GiB   0.15%     21.5kB / 2.98kB   6.34MB / 1.22MB
+univalle_stress_app   0.00%     35.99MiB / 15.33GiB   0.23%     3.55MB / 29.5MB   45MB / 13.7MB
+univalle_pgadmin      0.03%     20.37MiB / 15.33GiB   0.13%     119kB / 126B      82.3MB / 387MB
+univalle_node_api     0.00%     10.63MiB / 15.33GiB   0.07%     119kB / 126B      50.1MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     438kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     150kB / 22.1kB    8.29MB / 1.86MB
 
-=== Muestra 4/5 — 2026-12-17 16:30:09 -05 ===
-NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
-univalle_stress_app   0.00%     37.98MiB / 15.33GiB   0.24%     287kB / 4.32MB   41kB / 0B
-univalle_jupyter      0.00%     70.4MiB / 15.33GiB    0.45%     72.6kB / 126B    4.41MB / 0B
-univalle_pgadmin      0.04%     266.6MiB / 15.33GiB   1.70%     72.6kB / 126B    68MB / 155MB
-univalle_node_api     0.00%     30.48MiB / 15.33GiB   0.19%     72.7kB / 126B    50.1MB / 0B
-univalle_postgres     0.00%     44.62MiB / 15.33GiB   0.28%     4.22MB / 215kB   25.6MB / 133MB
-univalle_monitor      0.01%     25.38MiB / 15.33GiB   0.16%     94.7kB / 126B    18.4MB / 0B
-univalle_nginx        0.00%     7.57MiB / 15.33GiB    0.05%     95.2kB / 126B    7.26MB / 0B
+=== Muestra 4/5 — 2026-12-18 17:37:23 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      0.00%     68.48MiB / 8GiB       0.84%     18.5kB / 126B     23.2MB / 0B
+univalle_postgres     13.04%    24.64MiB / 15.33GiB   0.16%     23.3kB / 4.35kB   6.34MB / 1.22MB
+univalle_stress_app   0.00%     36.42MiB / 15.33GiB   0.23%     3.55MB / 29.6MB   45MB / 13.7MB
+univalle_pgadmin      0.03%     19.88MiB / 15.33GiB   0.13%     119kB / 126B      82.3MB / 387MB
+univalle_node_api     0.00%     10.63MiB / 15.33GiB   0.07%     119kB / 126B      50.1MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     438kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     150kB / 22.1kB    8.29MB / 1.86MB
 
-=== Muestra 5/5 — 2026-12-17 16:30:16 -05 ===
-NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O
-univalle_stress_app   0.00%     37.98MiB / 15.33GiB   0.24%     287kB / 4.32MB   41kB / 0B
-univalle_jupyter      0.00%     70.4MiB / 15.33GiB    0.45%     72.6kB / 126B    4.41MB / 0B
-univalle_pgadmin      0.03%     266.6MiB / 15.33GiB   1.70%     72.6kB / 126B    68MB / 155MB
-univalle_node_api     0.00%     30.48MiB / 15.33GiB   0.19%     72.7kB / 126B    50.1MB / 0B
-univalle_postgres     0.00%     44.62MiB / 15.33GiB   0.28%     4.22MB / 215kB   25.6MB / 133MB
-univalle_monitor      0.01%     25.38MiB / 15.33GiB   0.16%     94.7kB / 126B    18.4MB / 0B
-univalle_nginx        0.00%     7.57MiB / 15.33GiB    0.05%     95.2kB / 126B    7.26MB / 0B
+=== Muestra 5/5 — 2026-12-18 17:37:30 -05 ===
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O
+univalle_jupyter      0.00%     68.48MiB / 8GiB       0.84%     18.5kB / 126B     23.2MB / 0B
+univalle_postgres     0.01%     23.96MiB / 15.33GiB   0.15%     23.3kB / 4.39kB   6.34MB / 1.22MB
+univalle_stress_app   0.00%     36.42MiB / 15.33GiB   0.23%     3.55MB / 29.6MB   45MB / 13.7MB
+univalle_pgadmin      0.03%     19.88MiB / 15.33GiB   0.13%     119kB / 126B      82.3MB / 387MB
+univalle_node_api     0.00%     10.63MiB / 15.33GiB   0.07%     119kB / 126B      50.1MB / 9.27MB
+univalle_monitor      0.01%     13MiB / 15.33GiB      0.08%     438kB / 340kB     18.8MB / 13.5MB
+univalle_nginx        0.00%     6.707MiB / 15.33GiB   0.04%     150kB / 22.1kB    8.29MB / 1.86MB
 

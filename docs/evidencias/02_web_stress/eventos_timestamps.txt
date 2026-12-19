@@ -1,0 +1,1 @@
+[2026-12-18 17:38:27] [02_web_stress] Estrés Web + PostgreSQL activo (HTTP + Query + Insert + Lock Contention) | CPU=41.5% RAM=39.6% PG_active=17/31 LockWaits=7 Ungranted=7 Orders=46400 AvgLat=553.15ms

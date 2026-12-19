@@ -316,7 +316,7 @@ class AppController(QObject):
             clipboard.setText(str(pid))
         scene = SCENES[self.current_scene_idx]
         if scene.code == "05_optimizacion" and sys.platform.startswith("linux"):
-            self.window.terminal.cmd_input.setText(f"pkexec renice -n 10 -p {pid}")
+            self.window.terminal.cmd_input.setText(f"renice -n 10 -p {pid}")
             self.window.terminal.cmd_input.setFocus()
             self.window.terminal.append_line(
                 f"[{self._now()}] PID {pid} ({name}) copiado y comando renice preparado en la barra inferior.",

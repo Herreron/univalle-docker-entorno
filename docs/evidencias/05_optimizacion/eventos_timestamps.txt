@@ -1,0 +1,1 @@
+[2026-12-18 19:03:42] [05_optimizacion] Optimización: jupyter --cpus 1.5 --memory 6g --memory-swap 8g + renice +10 (PID 200762) | CPU=99.9% RAM=67.9% PG_active=17/31 LockWaits=5 Ungranted=5 Orders=107240 AvgLat=854.73ms

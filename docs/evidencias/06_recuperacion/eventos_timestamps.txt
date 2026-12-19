@@ -1,0 +1,1 @@
+[2026-12-18 17:47:08] [06_recuperacion] Sistema recuperado tras detener cargas, restaurar límites y limpiar stress_orders a 2,000 | CPU=42.8% RAM=39.1% PG_active=1/1 LockWaits=0 Ungranted=0 Orders=2000 AvgLat=552.54ms

@@ -144,7 +144,7 @@ class DockerModel:
     def limit_jupyter_cmd(self) -> tuple[list[str], str]:
         """Limita CPU y RAM en caliente (cgroups v2) y muestra la inspección resultante."""
         raw = (
-            "docker update --cpus 1.5 --memory 4g --memory-swap 4g univalle_jupyter && "
+            "docker update --cpus 1.5 --memory 6g --memory-swap 8g univalle_jupyter && "
             "docker inspect --format 'Límites activos -> NanoCpus={{.HostConfig.NanoCpus}} | Memory={{.HostConfig.Memory}} bytes' univalle_jupyter"
         )
         return self.build_shell_cmd(raw), raw

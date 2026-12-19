@@ -1,0 +1,1 @@
+[2026-12-18 19:01:44] [04_simultaneo] Saturación simultánea: StressLab (HTTP+Query+Insert+Lock) + PyTorch CNN IA | CPU=2.9% RAM=63.4% PG_active=13/27 LockWaits=5 Ungranted=5 Orders=24080 AvgLat=995.79ms

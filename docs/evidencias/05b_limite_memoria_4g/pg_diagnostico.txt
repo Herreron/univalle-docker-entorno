@@ -1,0 +1,102 @@
+=== Diagnóstico PostgreSQL — 2026-12-18 17:42:51 -05 ===
+        state        | count 
+---------------------+-------
+ active              |    20
+ idle                |    18
+                     |     5
+ idle in transaction |     3
+(4 rows)
+
+ pid  |    duration     |        state        | wait_event_type |  wait_event   |                        query_snippet                         
+------+-----------------+---------------------+-----------------+---------------+--------------------------------------------------------------
+ 1164 | 00:00:12.279153 | active              | Lock            | transactionid | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+  953 | 00:00:08.343319 | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 1165 | 00:00:05.949182 | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 1166 | 00:00:02.991365 | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+  960 | 00:00:01.472186 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1213 | 00:00:01.472186 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1214 | 00:00:01.456476 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  970 | 00:00:01.456476 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  956 | 00:00:01.227918 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1215 | 00:00:01.227918 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1216 | 00:00:00.75302  | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  971 | 00:00:00.75302  | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1217 | 00:00:00.750184 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  977 | 00:00:00.750184 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1218 | 00:00:00.631456 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+ 1093 | 00:00:00.631456 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  962 | 00:00:00.627082 | active              | Timeout         | PgSleep       | SELECT pg_sleep($1)
+  979 | 00:00:00.622181 | active              |                 |               |                                                             +
+      |                 |                     |                 |               |       SELECT                                                +
+      |                 |                     |                 |               |         p.category,                                         +
+      |                 |                     |                 |               |         o.status,                                           +
+      |                 |                     |                 |               |         COUNT(oi.id) AS item
+  965 | 00:00:00.618728 | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+  952 | 00:00:00.03819  | idle in transaction | Client          | ClientRead    | BEGIN
+  963 | 00:00:00.034938 | idle in transaction | Client          | ClientRead    | BEGIN
+ 1163 | 00:00:00.031177 | idle in transaction | Client          | ClientRead    | BEGIN
+ 1224 | 00:00:00        | active              |                 |               | SELECT                                                      +
+      |                 |                     |                 |               |   pid,                                                      +
+      |                 |                     |                 |               |   now() - query_start AS duration,                          +
+      |                 |                     |                 |               |   state,                                                    +
+      |                 |                     |                 |               |   wait_event_type,                                          +
+      |                 |                     |                 |               |   w
+(23 rows)
+
+ pid  |   locktype    |        relation        |        mode         | granted 
+------+---------------+------------------------+---------------------+---------
+ 1165 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+  965 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 1166 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 1164 | transactionid |                        | ShareLock           | f
+  953 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+(5 rows)
+

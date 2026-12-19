@@ -1,0 +1,75 @@
+=== Diagnóstico PostgreSQL — 2026-12-18 19:01:12 -05 ===
+ state  | count 
+--------+-------
+ active |    15
+ idle   |    12
+        |     5
+(3 rows)
+
+ pid  |     duration     |        state        | wait_event_type |  wait_event   |                        query_snippet                         
+------+------------------+---------------------+-----------------+---------------+--------------------------------------------------------------
+ 4905 | 00:00:09.884034  | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 4915 | 00:00:09.864304  | active              | Lock            | transactionid | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 4907 | 00:00:06.783378  | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 4873 | 00:00:04.441655  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4904 | 00:00:04.199335  | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 4911 | 00:00:03.69902   | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4913 | 00:00:02.74604   | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4912 | 00:00:02.725033  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4926 | 00:00:01.674025  | active              | Timeout         | PgSleep       | SELECT pg_sleep($1)
+ 4910 | 00:00:01.530384  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4927 | 00:00:01.441026  | active              | Lock            | tuple         | SELECT * FROM stress_inventory_locks WHERE id = 1 FOR UPDATE
+ 4908 | 00:00:01.301724  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4909 | 00:00:01.162993  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4914 | 00:00:00.139554  | active              |                 |               |                                                             +
+      |                  |                     |                 |               |       SELECT                                                +
+      |                  |                     |                 |               |         p.category,                                         +
+      |                  |                     |                 |               |         o.status,                                           +
+      |                  |                     |                 |               |         COUNT(oi.id) AS item
+ 4943 | 00:00:00         | active              |                 |               | SELECT                                                      +
+      |                  |                     |                 |               |   pid,                                                      +
+      |                  |                     |                 |               |   now() - query_start AS duration,                          +
+      |                  |                     |                 |               |   state,                                                    +
+      |                  |                     |                 |               |   wait_event_type,                                          +
+      |                  |                     |                 |               |   w
+ 4925 | -00:00:00.001959 | idle in transaction | Client          | ClientRead    | BEGIN
+ 4924 | -00:00:00.002902 | idle in transaction | Client          | ClientRead    | BEGIN
+(17 rows)
+
+ pid  |   locktype    |        relation        |        mode         | granted 
+------+---------------+------------------------+---------------------+---------
+ 4907 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 4904 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 4905 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 4927 | tuple         | stress_inventory_locks | AccessExclusiveLock | f
+ 4915 | transactionid |                        | ShareLock           | f
+(5 rows)
+

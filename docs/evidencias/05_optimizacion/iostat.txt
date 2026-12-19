@@ -1,0 +1,88 @@
+Linux 7.2.11-200.fc44.x86_64 (Juan-pavilon) 	18/12/26 	_x86_64_	(8 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          14,08    0,03    4,51    1,02    0,00   80,35
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+loop0            0,01      0,02     0,00   0,00    0,12     3,11    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop1            0,00      0,00     0,00   0,00    0,93     2,07    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop2            0,01      0,02     0,00   0,00    0,14     2,60    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop3            0,00      0,01     0,00   0,00    2,19    13,13    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop4            0,00      0,00     0,00   0,00    1,09     6,89    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop5            0,01      0,03     0,00   0,00    0,15     2,28    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop6            0,01      0,01     0,00   0,00    0,20     2,62    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop7            0,00      0,00     0,00   0,00    0,18     1,27    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop8            0,00      0,00     0,00   0,00    1,58     7,10    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+loop9            0,02      0,06     0,00   0,00    0,08     2,45    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+sda              3,59    135,54     0,35   9,00    1,35    37,78    9,53    237,78     3,83  28,68    2,98    24,94    0,17    115,62     0,00   0,00    0,43   689,12    0,68    0,55    0,03   0,68
+zram0            7,97     31,89     0,00   0,00    0,01     4,00   19,43     77,89     0,00   0,00    0,02     4,01    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,05
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          89,26    1,19    9,56    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,00      0,00     0,00   0,00    0,00     0,00   43,00    604,00    14,00  24,56    0,71    14,05    0,00      0,00     0,00   0,00    0,00     0,00   16,00    0,44    0,04   2,25
+zram0            0,50      2,00     0,00   0,00    0,00     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          89,44    5,00    5,56    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,50      8,00     0,00   0,00    1,00    16,00   36,50    488,00     9,00  19,78    0,70    13,37    0,00      0,00     0,00   0,00    0,00     0,00   13,00    0,38    0,03   2,15
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          84,57    6,25    9,12    0,00    0,00    0,06
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,00      0,00     0,00   0,00    0,00     0,00   36,50    498,00     9,00  19,78    0,68    13,64    0,00      0,00     0,00   0,00    0,00     0,00   13,00    0,46    0,03   2,10
+zram0            0,50      2,00     0,00   0,00    1,00     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,05
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          83,75    0,38   15,88    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda             26,50    124,00     0,00   0,00    0,68     4,68  346,00   3386,00    22,00   5,98    0,62     9,79    0,00      0,00     0,00   0,00    0,00     0,00   81,00    0,46    0,27  12,00
+zram0           32,00    128,00     0,00   0,00    0,06     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,20
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          92,75    0,94    6,31    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              2,00      8,00     0,00   0,00    4,25     4,00  159,00   2128,00    33,00  17,19    0,57    13,38    0,00      0,00     0,00   0,00    0,00     0,00   41,00    0,38    0,11   5,15
+zram0            2,50     10,00     0,00   0,00    0,00     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          88,31    2,06    9,62    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,00      0,00     0,00   0,00    0,00     0,00  165,50   3052,00    41,50  20,05    2,94    18,44    0,00      0,00     0,00   0,00    0,00     0,00   14,00    0,39    0,49   2,85
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          91,12    2,19    6,56    0,00    0,00    0,12
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,00      0,00     0,00   0,00    0,00     0,00   52,50    640,00    12,50  19,23    1,07    12,19    0,00      0,00     0,00   0,00    0,00     0,00   16,00    0,44    0,06   2,40
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          91,94    1,00    7,06    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,00      0,00     0,00   0,00    0,00     0,00   50,50    756,00    18,00  26,28    0,95    14,97    0,00      0,00     0,00   0,00    0,00     0,00   18,00    0,47    0,06   3,90
+zram0            0,50      2,00     0,00   0,00    0,00     4,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00      0,00     0,00   0,00    0,00     0,00    0,00    0,00    0,00   0,00
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          83,18    0,50   16,32    0,00    0,00    0,00
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0,50      4,00     0,00   0,00    1,00     8,00   47,00    594,00     9,00  16,07    0,66    12,64    0,00      0,00     0,00   0,00    0,00     0,00   16,00    0,38    0,04   2,45
+
+

@@ -1,0 +1,17 @@
+=== FECHA Y HORA ===
+2026-12-18 17:38:07 -05
+
+=== NPROC ===
+8
+
+=== UPTIME ===
+ 17:38:07 up 1 day,  2:14,  1 user,  load average: 0,69, 0,67, 1,13
+
+=== FREE -H ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6,0Gi       6,0Gi       764Mi       4,5Gi       9,4Gi
+Swap:          8,0Gi       1,5Gi       6,5Gi
+
+=== DF -H / ===
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda3        445G    79G  365G  18% /

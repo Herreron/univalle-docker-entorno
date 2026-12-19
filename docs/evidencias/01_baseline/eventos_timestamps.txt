@@ -1,0 +1,1 @@
+[2026-12-18 17:37:21] [01_baseline] Estado base en reposo (7 contenedores activos, 0 cargas) | CPU=8.4% RAM=38.3% PG_active=1/1 LockWaits=0 Ungranted=0 Orders=2000 AvgLat=612.59ms

@@ -329,7 +329,7 @@ class StressControlView(QWidget):
             "pg_diag": ("🔍 pg_diagnostics.sql", "primary"),
             "stop_web": ("⏹ Detener Todo", "danger"),
             "cleanup_db": ("🧹 Limpiar BD", None),
-            "limit_jupyter": ("⚙ Limitar Jupyter (1.5 CPU / 4G)", "warning"),
+            "limit_jupyter": ("⚙ Limitar Jupyter (1.5 CPU / 6G)", "warning"),
             "restore_jupyter": ("♻ Restaurar Jupyter", None),
             "htop": (f"🖥 htop ({self._htop_term})", None),
         }
